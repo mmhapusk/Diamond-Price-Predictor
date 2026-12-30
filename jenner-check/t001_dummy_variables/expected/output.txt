@@ -1,0 +1,57 @@
+                                                   The Jenner System            08:28 Wednesday, December 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.TRAINDIA2         Observations          60
+                         Member Type          DATA                   Variables             24
+                         Engine               PARQUET                Indexes               0
+                         Created              12/30/2026 08:28:46    Observation Length    192
+                         Last Modified        12/30/2026 08:28:46    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    85
+Filename            /tmp/work/r_3c775a731ca7468ab338efab3b3d9604/work/c66c6384-2f0f-4e7c-acf7-b58cc0929beb/traindia2.par
+                    quet
+Release Created     1.5.150
+Host Created        LINUX
+Inode Number        16548136
+Access Permission   rw-r--r--
+File Size (bytes)   15785
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            1    carat           Num       8
+                                           18    clarity_I1      Num       8
+                                           19    clarity_IF      Num       8
+                                           20    clarity_SI1     Num       8
+                                           21    clarity_SI2     Num       8
+                                           22    clarity_VS1     Num       8
+                                           23    clarity_VS2     Num       8
+                                           24    clarity_VVS1    Num       8
+                                           12    color_D         Num       8
+                                           13    color_E         Num       8
+                                           14    color_F         Num       8
+                                           15    color_G         Num       8
+                                           16    color_H         Num       8
+                                           17    color_I         Num       8
+                                            8    cut_Fair        Num       8
+                                            9    cut_Good        Num       8
+                                           10    cut_Ideal       Num       8
+                                           11    cut_Premium     Num       8
+                                            2    depth           Num       8
+                                            4    price           Num       8
+                                            3    table           Num       8
+                                            5    x               Num       8
+                                            6    y               Num       8
+                                            7    z               Num       8
+

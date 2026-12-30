@@ -1,0 +1,95 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample rows standing in for the author's G:\ diamonds data */
+4          data traindia1;
+5            length cut $12 color $1 clarity $4;
+6            input VAR1 carat cut color clarity depth table price x y z;
+7            datalines;
+68         ;
+69         run;
+
+NOTE: The data set WORK.TRAINDIA1 has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         data traindia; set traindia1; run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA1.
+NOTE: The data set WORK.TRAINDIA has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         data traindia; set traindia; /* creating dummy variables for cut*/
+74         if cut = 'Fair' then cut_Fair=1;else cut_Fair=0;
+75         if cut = 'Good'  then  cut_Good=1;else cut_Good=0;
+76         if cut = 'Ideal' then  cut_Ideal=1;else cut_Ideal=0;
+77         if cut = 'Premium' then cut_Premium=1;else cut_Premium=0;
+78         run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA.
+NOTE: The data set WORK.TRAINDIA has 60 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         data traindia; set traindia; /* creating dummy variables for color*/
+81         if color = 'D' then  color_D=1; else color_D=0;
+82         if color = 'E' then  color_E=1; else color_E=0;
+83         if color = 'F' then  color_F=1; else color_F=0;
+84         if color = 'G' then  color_G=1; else color_G=0;
+85         if color = 'H' then  color_H=1; else color_H=0;
+86         if color = 'I' then  color_I=1; else color_I=0;
+87         run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA.
+NOTE: The data set WORK.TRAINDIA has 60 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         data traindia; set traindia; /* creating dummy variables for clarity*/
+89         if clarity = 'I1'   then  clarity_I1=1; else clarity_I1=0;
+90         if clarity = 'IF'   then  clarity_IF=1; else clarity_IF=0;
+91         if clarity = 'SI1'  then  clarity_SI1=1; else clarity_SI1=0;
+92         if clarity = 'SI2'  then  clarity_SI2=1; else clarity_SI2=0;
+93         if clarity = 'VS1'  then  clarity_VS1=1; else clarity_VS1=0;
+94         if clarity = 'VS2'  then  clarity_VS2=1; else clarity_VS2=0;
+95         if clarity = 'VVS1' then  clarity_VVS1=1; else clarity_VVS1=0;
+96         run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA.
+NOTE: The data set WORK.TRAINDIA has 60 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         DATA traindia2; /* dropping the variables */
+99         set traindia (drop = VAR1 clarity cut color  );
+100        run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA.
+NOTE: The data set WORK.TRAINDIA2 has 60 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101        proc contents data=traindia2;
+102        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

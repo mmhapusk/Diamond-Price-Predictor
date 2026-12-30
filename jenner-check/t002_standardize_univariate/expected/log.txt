@@ -1,0 +1,91 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample rows standing in for the author's G:\ diamonds data */
+4          data traindia1;
+5            length cut $12 color $1 clarity $4;
+6            input VAR1 carat cut color clarity depth table price x y z;
+7            datalines;
+68         ;
+69         run;
+
+NOTE: The data set WORK.TRAINDIA1 has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         data traindia; set traindia1; run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA1.
+NOTE: The data set WORK.TRAINDIA has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         data traindia; set traindia;
+74         cut_Fair=(cut='Fair'); cut_Good=(cut='Good'); cut_Ideal=(cut='Ideal'); cut_Premium=(cut='Premium');
+75         color_D=(color='D'); color_E=(color='E'); color_F=(color='F'); color_G=(color='G'); color_H=(color='H'); color_I=(color='I');
+76         clarity_I1=(clarity='I1'); clarity_IF=(clarity='IF'); clarity_SI1=(clarity='SI1'); clarity_SI2=(clarity='SI2'); clarity_VS1=(clarity='VS1'); clarity_VS2=(clarity='VS2'); clarity_VVS1=(clarity='VVS1');
+77         run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA.
+NOTE: The data set WORK.TRAINDIA has 60 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+78         /* stand-in for the author's saved outdata_z */
+79         proc standard data=traindia mean=0 std=1 out=outdata_z; var carat depth table x y z; run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA.
+NOTE: The data set WORK.OUTDATA_Z has 60 observations and 28 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         proc Standard data=traindia1 MEAN=0 STD=1 OUT=traindata1;
+82         VAR carat depth table x y z ;
+83         run;
+
+NOTE: There were 60 observations read from the data set WORK.TRAINDIA1.
+NOTE: The data set WORK.TRAINDATA1 has 60 observations and 11 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         proc univariate data= outdata_z;
+86         var price;
+87         run;
+NOTE: There were 60 observations read from the data set WORK.OUTDATA_Z.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88
+89         data price_cat;
+90
+91         set outdata_z;
+92         if price <= 926  then category= 'cheaper';
+93         if price >=927 and price <=2262  then category= 'affordable';
+94         if price >=2263 and price <=4900  then category= 'expensive';
+95         if price >=4900 and price <=18823  then category= 'mostexpensive';
+96
+97         run;
+
+NOTE: There were 60 observations read from the data set WORK.OUTDATA_Z.
+NOTE: The data set WORK.PRICE_CAT has 60 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

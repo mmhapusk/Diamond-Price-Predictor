@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T08:29:02.785029+00:00",
+  "_captured_run_id": "r_3c775a731ca7468ab338efab3b3d9604",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAINDIA1 has 60 observations and 11 variables.",
+    "NOTE: There were 60 observations read from the data set WORK.TRAINDIA1.",
+    "NOTE: The data set WORK.TRAINDIA has 60 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

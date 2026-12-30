@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dummy_variables",
+  "source_file": "diamonds.sas",
+  "source_blob_sha": "a5efe9bd0bbc8c41ada093c78f7816c8dc5a8b08",
+  "source_commit": "fdfb8922f0ce99e7a303d812df7900eb41f87ecd",
+  "notes": "Hand-built dummy variables for cut, color and clarity plus PROC CONTENTS, on 60 sample rows defined in autoexec.sas (stand-in for the G:\\ data)."
+}
